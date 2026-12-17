@@ -1,0 +1,37 @@
+{
+  "nama": "Huawei Authorized Experience Store Ambarukmo Plaza",
+  "deskripsi": "Huawei Authorized Experience Store di Plaza Ambarukmo Lantai LG, Yogyakarta. Menjual smartphone, tablet, smartwatch, dan audio Huawei. Melayani pembelian corporate dan COD.",
+  "alamat": "Plaza Ambarukmo, Lantai LG, Yogyakarta",
+  "jam_operasional": "Setiap hari, 10.00-22.00 WIB",
+  "instagram": "@huawei_plazaambarukmo",
+  "whatsapp": "6282226646554",
+  "kontak_cs": "+62 822-2664-6554 (admin WhatsApp, dibalas manual oleh tim toko)",
+  "layanan_utama": "Penjualan perangkat Huawei: smartphone (nova Series, Pura Series), tablet (MatePad Series), smartwatch (Huawei Watch), audio. Toko hanya melayani penjualan, bukan service center.",
+  "layanan_purna_jual": "Untuk perbaikan, klaim garansi, atau layanan purna jual, pelanggan diarahkan ke Huawei Service Center: Unicom Care Yogyakarta, Dazzel Jakal Lantai 2 (link peta: https://maps.app.goo.gl/tq9Ks8vjtwLnSZzV8).",
+  "aplikasi_pendukung": "Untuk menghubungkan smartwatch Huawei ke HP non-Huawei, gunakan aplikasi Huawei Health yang bisa diunduh di AppGallery: https://appgallery.huawei.com/app/C10414141. Jika kesulitan, pelanggan bisa dibawa ke toko untuk dibantu.",
+  "layanan": [
+    { "kategori": "Smartphone", "produk": "Huawei nova Series, Huawei Pura Series" },
+    { "kategori": "Tablet", "produk": "Huawei MatePad Series" },
+    { "kategori": "Wearable", "produk": "Huawei Watch Series" },
+    { "kategori": "Audio", "produk": "Huawei Audio (earbuds, headset)" }
+  ],
+  "pembayaran": ["Tunai", "Kartu debit/kredit", "QRIS", "COD (konfirmasi ke admin)"],
+  "corporate": "Tersedia layanan pembelian corporate. Silakan hubungi admin untuk penawaran.",
+  "promo": "Untuk promo terbaru silakan hubungi admin WhatsApp di +62 822-2664-6554, karena promo berganti-ganti.",
+  "harga": "Harga bervariasi tergantung model dan konfigurasi. Untuk harga terbaru, silakan hubungi admin WhatsApp di +62 822-2664-6554.",
+  "faq": [
+    { "tanya": "Toko buka jam berapa?", "jawab": "Setiap hari, 10.00-22.00 WIB." },
+    { "tanya": "Lokasinya di mana?", "jawab": "Huawei Authorized Experience Store, Plaza Ambarukmo Lantai LG, Yogyakarta." },
+    { "tanya": "Apakah toko melayani service/perbaikan atau klaim garansi?", "jawab": "Maaf Kak, toko kami hanya melayani penjualan. Untuk layanan purna jual/perbaikan, silakan ke Huawei Service Center: Unicom Care Yogyakarta, Dazzel Jakal Lantai 2. Link peta: https://maps.app.goo.gl/tq9Ks8vjtwLnSZzV8" },
+    { "tanya": "Cara menghubungkan smartwatch Huawei ke HP non-Huawei?", "jawab": "Silakan unduh aplikasi Huawei Health di AppGallery: https://appgallery.huawei.com/app/C10414141 — setelah terpasang, buka aplikasi dan ikuti langkah pairing. Kalau kesulitan, bisa dibawa ke toko untuk dibantu." },
+    { "tanya": "Apakah bisa COD?", "jawab": "Bisa, silakan konfirmasi ke admin WhatsApp kami di +62 822-2664-6554 untuk detailnya." },
+    { "tanya": "Apakah melayani pembelian corporate?", "jawab": "Ya, tersedia layanan pembelian corporate. Silakan hubungi admin untuk penawaran." },
+    { "tanya": "Stok produk tersedia?", "jawab": "Untuk ketersediaan stok terbaru, silakan cek katalog kami di WhatsApp atau hubungi admin di +62 822-2664-6554." }
+  ],
+  "eskalasi": {
+    "keyword": ["cs", "admin", "komplain", "manusia", "hubungi admin", "bicara dengan"],
+    "pesan": "Baik, saya sambungkan ke tim CS kami ya. Mohon tunggu sebentar, admin akan membalas secepatnya."
+  },
+  "bahasa": "id",
+  "gaya": "ramah, singkat, profesional, tanpa emoji berlebihan"
+}
