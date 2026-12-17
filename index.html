@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulator Agen CS</title>
+<style>
+  :root { color-scheme: light dark; --bg:#f5f6f8; --fg:#111; --card:#fff; --user:#0b74de; --bot:#e9ecf1; --muted:#6b7280; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#111418; --fg:#e8eaed; --card:#1b1f24; --user:#1d7fe0; --bot:#252b33; --muted:#9aa4b2; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background:var(--bg); color:var(--fg); display:flex; flex-direction:column; height:100vh; }
+  header { padding:12px 16px; background:var(--card); border-bottom:1px solid rgba(128,128,128,.2); display:flex; gap:10px; align-items:center; font-weight:600; }
+  header select { margin-left:auto; padding:6px 10px; border-radius:8px; border:1px solid rgba(128,128,128,.35); background:transparent; color:var(--fg); }
+  #chat { flex:1; overflow-y:auto; padding:16px; display:flex; flex-direction:column; gap:10px; }
+  .msg { max-width:80%; padding:10px 14px; border-radius:16px; line-height:1.45; white-space:pre-wrap; word-break:break-word; }
+  .msg.user { align-self:flex-end; background:var(--user); color:#fff; border-bottom-right-radius:4px; }
+  .msg.bot { align-self:flex-start; background:var(--bot); border-bottom-left-radius:4px; }
+  .msg.sys { align-self:center; color:var(--muted); font-size:12px; }
+  form { display:flex; gap:8px; padding:12px; background:var(--card); border-top:1px solid rgba(128,128,128,.2); }
+  input[type=text] { flex:1; padding:12px 14px; border-radius:10px; border:1px solid rgba(128,128,128,.35); background:transparent; color:var(--fg); font-size:15px; }
+  button { padding:0 20px; border:0; border-radius:10px; background:var(--user); color:#fff; font-size:15px; font-weight:600; }
+  button:disabled { opacity:.5; }
+</style>
+</head>
+<body>
+<header>
+  Simulator Agen CS
+  <select id="platform">
+    <option value="simulator">Lokal (simulator)</option>
+    <option value="whatsapp">WhatsApp</option>
+    <option value="instagram">Instagram DM</option>
+    <option value="messenger">Facebook Messenger</option>
+  </select>
+</header>
+<div id="chat"></div>
+<form id="form">
+  <input id="input" type="text" placeholder="Tulis pertanyaan..." autocomplete="off" autofocus>
+  <button id="send" type="submit">Kirim</button>
+</form>
+<script>
+const chat = document.getElementById('chat');
+const form = document.getElementById('form');
+const input = document.getElementById('input');
+const send = document.getElementById('send');
+const platform = document.getElementById('platform');
+
+function add(role, text) {
+  const d = document.createElement('div');
+  d.className = 'msg ' + role;
+  d.textContent = text;
+  chat.appendChild(d);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+add('sys', 'Ketik pertanyaan. Riwayat percakapan diingat per platform + user.');
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const text = input.value.trim();
+  if (!text) return;
+  input.value = '';
+  add('user', text);
+  send.disabled = true;
+  try {
+    const res = await fetch('/api/simulate', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ platform: platform.value, userId: 'web-1', text }),
+    });
+    const data = await res.json();
+    add('bot', data.reply || ('Error: ' + (data.error || res.status)));
+  } catch (err) {
+    add('bot', 'Error: ' + err.message);
+  } finally {
+    send.disabled = false;
+    input.focus();
+  }
+});
+</script>
+</body>
+</html>
